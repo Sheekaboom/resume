@@ -1,14 +1,15 @@
+# Serve clean URLs for the resume and CV pages
 [[redirects]]
-  from = "/"
-  to = "/index.html"
-  status = 301
+  from = "/resume"
+  to = "/resume.html"
+  status = 200
 
 [[redirects]]
   from = "/cv"
-  to = "/index.html"
-  status = 301
+  to = "/cv.html"
+  status = 200
 
-[[redirects]]
-  from = "/resume"
-  to = "/index.html"
-  status = 301
+[[headers]]
+  for = "/data/*.json"
+  [headers.values]
+    Cache-Control = "public, max-age=300"
